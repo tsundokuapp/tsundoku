@@ -19,16 +19,10 @@ export const isRefreshTokenRequest = (url?: string) => {
   return path === REFRESH_TOKEN_PATH || path.endsWith(`/${REFRESH_TOKEN_PATH}`);
 };
 
-/**
- * Renova a sessão no Torii. Chamadas concorrentes compartilham a mesma
- * requisição (o Torii rotaciona o refresh token a cada uso). A chamada usa o
- * cliente `authRefresh`, sem interceptors, então uma falha (inclusive `401`)
- * rejeita imediatamente todas as chamadas em espera.
- */
 export const refreshSession = (): Promise<IRefreshSessionData> => {
   if (!refreshPromise) {
     refreshPromise = authRefresh
-      .get<IRefreshSessionData>(REFRESH_TOKEN_PATH)
+      .post<IRefreshSessionData>(REFRESH_TOKEN_PATH)
       .then(({ data }) => {
         if (!data?.accessToken) {
           throw new Error('Resposta de renovação de sessão sem accessToken.');

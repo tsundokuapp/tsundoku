@@ -62,17 +62,18 @@ describe('useAuthHydration', () => {
   });
 
   it('sai do carregamento como visitante quando o Torii responde 401 sem cookie', async () => {
-    const consoleSpy = jest.spyOn(console, 'log').mockImplementation(jest.fn());
-    refreshGetMock.mockRejectedValueOnce(
-      new AxiosError('Unauthorized', '401', undefined, undefined, {
-        status: 401,
-        statusText: 'Unauthorized',
-        data: {},
-        headers: {},
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        config: {} as any,
-      }),
-    );
+    const error = new AxiosError('Unauthorized', '401', undefined, undefined, {
+      status: 401,
+      statusText: 'Unauthorized',
+      data: {},
+      headers: {},
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      config: {} as any,
+    });
+    const consoleSpy = jest
+      .spyOn(console, 'error')
+      .mockImplementation(jest.fn());
+    refreshGetMock.mockRejectedValueOnce(error);
 
     renderHook(() => useAuthHydration());
 
@@ -83,6 +84,10 @@ describe('useAuthHydration', () => {
     expect(useAuthStore.getState().isPending).toBe(false);
     expect(useAuthStore.getState().accessToken).toBeNull();
     expect(refreshGetMock).toHaveBeenCalledTimes(1);
+    expect(consoleSpy).toHaveBeenCalledWith(
+      'Falha ao renovar sessão durante a hidratação:',
+      error,
+    );
     consoleSpy.mockRestore();
   });
 

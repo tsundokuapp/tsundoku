@@ -34,7 +34,7 @@ export const useAuthHydration = () => {
         setUsername(data.usuario ?? null);
         if (data.tsunId) setTsunId(data.tsunId);
       } catch (error) {
-        console.log('Fail to refresh token in useAuthHydration');
+        console.error('Falha ao renovar sessão durante a hidratação:', error);
       } finally {
         setIsPending(false);
         setHasHydrated(true);
