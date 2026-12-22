@@ -51,11 +51,7 @@ export function HeaderBar({ className, ...props }: HeaderBarProps) {
             <DiscordLogo size={24} />
           </HeaderIcon>
           <ThemeToggle />
-          <HeaderButtonLogin
-            compact
-            compactStyle="ghost"
-            compactLoggedView="user-info"
-          />
+          <HeaderButtonLogin variant="ghost" loggedView="user-info" />
         </div>
 
         <div className="flex items-center gap-4 lg:hidden">

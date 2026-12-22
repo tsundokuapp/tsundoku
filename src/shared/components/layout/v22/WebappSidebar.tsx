@@ -35,6 +35,7 @@ import {
   IS_ORIGIN_FILTER_DEV_ENABLED,
   NOVEL_ORIGIN_OPTIONS,
 } from '@/features/novels/utils/originCategories';
+import { Button } from '@/shared/components/ui/button';
 import { cn } from '@/shared/utils/cn';
 import { LINK_DISCORD } from '@/shared/utils/systemValues';
 
@@ -494,16 +495,16 @@ export function WebappSidebar({
       {/* CTA Upgrade do Plano */}
       <div className="px-4 pb-8 pt-2">
         <div className="flex justify-center">
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
+          {/* O title fica fora porque o Button desabilitado não recebe hover. */}
+          <span
             title="Planos de apoiador ainda não integrados — em breve"
-            className="inline-flex cursor-not-allowed items-center justify-center gap-1.5 rounded-md bg-gradient-to-r from-appCtaGradientFrom to-appCtaGradientTo px-4 py-2 text-xs font-medium text-white opacity-80 shadow-sm"
+            className="cursor-not-allowed"
           >
-            <ChartBar size={14} weight="bold" />
-            <span>Upgrade do Plano</span>
-          </button>
+            <Button type="button" variant="theme" size="sm" disabled>
+              <ChartBar weight="bold" />
+              Upgrade do Plano
+            </Button>
+          </span>
         </div>
       </div>
     </div>

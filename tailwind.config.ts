@@ -92,8 +92,6 @@ const config: Config = {
         appCardBackground: 'var(--app-color-card-background)',
         appCardBorder: 'var(--app-color-card-border)',
         appAccentCyan: 'var(--app-color-accent-cyan)',
-        appCtaGradientFrom: 'var(--app-color-cta-gradient-from)',
-        appCtaGradientTo: 'var(--app-color-cta-gradient-to)',
 
         // Auth Colors
         authBackground: 'var(--auth-background)',

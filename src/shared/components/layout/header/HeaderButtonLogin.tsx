@@ -12,24 +12,24 @@ import React, { useEffect, useRef, useState } from 'react';
 import { auth } from '@/core/api';
 import { useAuthStore } from '@/core/auth/stores/useAuthStore';
 import { EnterAnimation } from '@/shared/animations/EnterAnimation';
+import { Button } from '@/shared/components/ui/button';
 import { useToaster } from '@/shared/contexts/ToasterContext';
 import { cn } from '@/shared/utils/cn';
 
 import { Avatar, AvatarFallback } from '../../ui/avatar';
 
 interface HeaderButtonLoginProps {
-  compact?: boolean;
-  compactStyle?: 'solid' | 'ghost' | 'gradient';
-  compactLoggedView?: 'icon' | 'user-info';
+  variant?: 'solid' | 'ghost';
+  loggedView?: 'icon' | 'user-info';
+  /** Sem texto, o botão fica compacto (só o ícone). */
   loggedOutLabel?: string;
   textTone?: 'header' | 'surface';
 }
 
 export function HeaderButtonLogin({
-  compact = false,
-  compactStyle = 'solid',
-  compactLoggedView = 'icon',
-  loggedOutLabel = 'Entrar',
+  variant = 'solid',
+  loggedView = 'icon',
+  loggedOutLabel,
   textTone = 'header',
 }: HeaderButtonLoginProps) {
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -40,6 +40,7 @@ export function HeaderButtonLogin({
   const pathname = usePathname();
 
   const isLogged = username;
+  const compact = !loggedOutLabel;
   const adminRoutes = [
     '/dashboard',
     '/staff',
@@ -141,11 +142,9 @@ export function HeaderButtonLogin({
     'flex h-10 w-10 items-center justify-center rounded-md border border-appMenuBorder bg-appInputBackground text-appText hover:bg-appGroupBackground';
   const compactGhostButtonClass =
     'flex h-10 w-10 items-center justify-center rounded-md bg-transparent text-appButtonIcon hover:bg-appButtonBackground';
-  const gradientButtonClass =
-    'flex h-[30px] items-center justify-center rounded-[4px] bg-gradient-to-r from-appCtaGradientFrom to-appCtaGradientTo px-3 text-xs font-medium text-white shadow-sm transition-opacity hover:opacity-90';
   const primaryTextClass =
     textTone === 'surface' ? 'text-appText' : 'text-appHeaderText';
-  const compactLoggedInfoButtonClass = cn(
+  const loggedInfoButtonClass = cn(
     'flex h-10 min-w-[140px] items-center justify-start rounded-md border border-transparent bg-transparent px-2.5 transition-colors',
     textTone === 'surface'
       ? 'hover:bg-appGroupBackground'
@@ -153,26 +152,22 @@ export function HeaderButtonLogin({
   );
 
   const compactClass =
-    compactStyle === 'gradient'
-      ? gradientButtonClass
-      : compactStyle === 'ghost'
-        ? compactGhostButtonClass
-        : compactButtonClass;
+    variant === 'ghost' ? compactGhostButtonClass : compactButtonClass;
 
   return (
     <div ref={dropdownRef} className="relative">
       {isLogged ? (
         <button
           className={
-            compact
-              ? compactLoggedView === 'user-info'
-                ? compactLoggedInfoButtonClass
-                : compactClass
-              : 'flex h-10 max-w-24 items-center justify-center rounded-md bg-transparent px-8 hover:bg-appButtonBackground'
+            loggedView === 'user-info'
+              ? loggedInfoButtonClass
+              : compact
+                ? compactClass
+                : 'flex h-10 max-w-24 items-center justify-center rounded-md bg-transparent px-8 hover:bg-appButtonBackground'
           }
           onClick={() => setIsOpen(!isOpen)}
         >
-          {compact && compactLoggedView === 'user-info' ? (
+          {loggedView === 'user-info' ? (
             <>
               <Avatar className="border-background h-8 w-8 border-2 bg-appMenuBackground text-[10px]">
                 <AvatarFallback className="bg-appMenuBackground font-medium text-appText">
@@ -197,7 +192,7 @@ export function HeaderButtonLogin({
                 aria-hidden="true"
               />
             </>
-          ) : compactStyle === 'ghost' ? (
+          ) : variant === 'ghost' ? (
             <UserCircle size={24} weight="duotone" />
           ) : (
             <Avatar className="border-background h-8 w-8 border-2 bg-appMenuBackground text-[10px]">
@@ -207,7 +202,7 @@ export function HeaderButtonLogin({
             </Avatar>
           )}
 
-          {!compact && (
+          {!compact && loggedView === 'icon' && (
             <div className="ml-2 flex flex-1 flex-col items-start justify-start">
               <p className="text-sm capitalize text-appText">{username}</p>
               <p className="text-xs capitalize text-appSubtitle">
@@ -216,41 +211,39 @@ export function HeaderButtonLogin({
             </div>
           )}
         </button>
-      ) : (
-        <button
-          className={
-            compact
-              ? compactClass
-              : 'flex h-10 w-fit max-w-24 items-center justify-center rounded-md bg-transparent px-8 hover:bg-appButtonBackground'
-          }
-          onClick={() => handleLogin()}
-        >
+      ) : compact ? (
+        <button className={compactClass} onClick={() => handleLogin()}>
           {isPending ? (
             <Spinner size={16} className="animate-spin" />
           ) : (
-            <>
-              {compactStyle === 'gradient' ? (
-                <span className="whitespace-nowrap">{loggedOutLabel}</span>
-              ) : compact ? (
-                <UserCircle
-                  size={24}
-                  weight="duotone"
-                  className={primaryTextClass}
-                />
-              ) : (
-                <p
-                  className={cn(
-                    'flex items-center gap-1.5 whitespace-nowrap text-sm font-medium',
-                    primaryTextClass,
-                  )}
-                >
-                  <UserCircle size={20} weight="duotone" />
-                  <span>{loggedOutLabel}</span>
-                </p>
-              )}
-            </>
+            <UserCircle
+              size={24}
+              weight="duotone"
+              className={primaryTextClass}
+            />
           )}
         </button>
+      ) : (
+        <Button
+          variant="theme"
+          size="sm"
+          className={cn(
+            variant === 'ghost' && [
+              'bg-transparent hover:bg-appButtonBackground',
+              primaryTextClass,
+            ],
+          )}
+          onClick={() => handleLogin()}
+        >
+          {isPending ? (
+            <Spinner className="animate-spin" />
+          ) : (
+            <>
+              {variant === 'ghost' && <UserCircle weight="duotone" />}
+              {loggedOutLabel}
+            </>
+          )}
+        </Button>
       )}
 
       {isOpen && (

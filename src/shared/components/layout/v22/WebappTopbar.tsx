@@ -67,9 +67,7 @@ export function WebappTopbar({
         <div className="flex shrink-0 items-center gap-3 sm:gap-4">
           <ThemeToggle buttonClassName="text-appText hover:bg-appGroupBackground" />
           <HeaderButtonLogin
-            compact
-            compactStyle="gradient"
-            compactLoggedView="user-info"
+            loggedView="user-info"
             loggedOutLabel="Login / Sign up"
             textTone="surface"
           />

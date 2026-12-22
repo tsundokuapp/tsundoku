@@ -265,19 +265,11 @@ export function HeaderBarV21() {
           />
           <ThemeToggle buttonClassName="text-appText hover:bg-appGroupBackground" />
           <div className="lg:hidden">
-            <HeaderButtonLogin
-              compact
-              compactStyle="ghost"
-              compactLoggedView="icon"
-              loggedOutLabel="Login"
-              textTone="surface"
-            />
+            <HeaderButtonLogin variant="ghost" textTone="surface" />
           </div>
           <div className="hidden lg:block">
             <HeaderButtonLogin
-              compact={false}
-              compactStyle="ghost"
-              compactLoggedView="user-info"
+              variant="ghost"
               loggedOutLabel="Login"
               textTone="surface"
             />
