@@ -40,7 +40,7 @@ export function ActionsBar({
 
         <div className="flex items-center gap-2 sm:hidden">
           <ThemeToggle buttonClassName="border border-appMenuBorder bg-appInputBackground text-appText hover:bg-appGroupBackground" />
-          <HeaderButtonLogin compact />
+          <HeaderButtonLogin />
         </div>
       </div>
 
@@ -48,7 +48,7 @@ export function ActionsBar({
         {children}
         <ThemeToggle buttonClassName="hidden border border-appMenuBorder bg-appInputBackground text-appText hover:bg-appGroupBackground sm:flex" />
         <div className="hidden sm:block">
-          <HeaderButtonLogin compact />
+          <HeaderButtonLogin />
         </div>
       </div>
     </div>
